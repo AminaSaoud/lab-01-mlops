@@ -1,6 +1,21 @@
-@"
+# Python
 venv_mlops/
 __pycache__/
 *.pyc
+
+# Environment variables
 .env
-"@ | Set-Content .gitignore
+
+# Data
+data/
+
+# Models
+models/
+
+# Logs
+logs/
+*.log
+
+# Reports
+reports/*
+!reports/metrics.json
