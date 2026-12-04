@@ -9,16 +9,14 @@ import pandas as pd
 """
 Module de génération d'un dataset synthétique de churn client.
 
+Ce module crée un jeu de données artificiel destiné à simuler le comportement
+de clients d'un service d'abonnement et à prédire leur départ (churn).
 
-Ce script génère un fichier CSV `data/raw.csv` contenant des données
-synthétiques d'abonnement (tenure, plaintes, usage, etc.) et une variable
-binaire `churn` indiquant si le client quitte le service.
+Le fichier CSV généré est enregistré dans `data/raw.csv`. Il contient
+des variables numériques et catégorielles, ainsi qu'une variable cible
+binaire `churn` (0 = client conservé, 1 = client parti).
 
-
-Il est pensé comme point de départ pour un lab MLOps :
-- jeu de données contrôlé et reproductible ;
-- logique métier simple mais réaliste ;
-- génération déterministe grâce à une graine pseudo-aléatoire.
+La génération est reproductible grâce à une graine aléatoire configurable.
 """
 
 
