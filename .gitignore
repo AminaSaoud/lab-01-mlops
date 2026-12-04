@@ -7,16 +7,6 @@ __pycache__/
 # Environment variables
 .env
 
-# Data
-data/
-
-# Models
-models/
-
 # Logs
 logs/
 *.log
-
-# Reports
-reports/*
-!reports/metrics.json
