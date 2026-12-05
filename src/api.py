@@ -25,13 +25,12 @@ import json
 import time
 from pathlib import Path
 from typing import Any, Optional
-
+from uuid import uuid4
 
 import joblib
 import pandas as pd
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel, Field
-
+from pydantic import BaseModel, Field, field_validator
 
 # ---------------------------------------------------------------------------
 # Constantes de chemin
@@ -81,10 +80,16 @@ class PredictRequest(BaseModel):
     tenure_months: int = Field(..., ge=0, le=200)
     num_complaints: int = Field(..., ge=0, le=50)
     avg_session_minutes: float = Field(..., ge=0.0, le=500.0)
-    plan_type: str
-    region: str
+    plan_type: str = Field(..., min_length=1)
+    region: str = Field(..., min_length=1)
     request_id: Optional[str] = None
 
+    @field_validator("plan_type", "region")
+    @classmethod
+    def validate_text_fields(cls, value: str) -> str:
+        if not value.strip():
+            raise ValueError("Ce champ ne peut pas être vide.")
+        return value
 
 
 # ---------------------------------------------------------------------------
@@ -291,9 +296,10 @@ def predict(req: PredictRequest) -> dict[str, Any]:
         ) from exc
     latency_ms = (time.perf_counter() - start) * 1000.0
 
+    request_id = req.request_id or str(uuid4())
 
     out: dict[str, Any] = {
-        "request_id": req.request_id,
+        "request_id": request_id,
         "model_version": model_name,
         "prediction": pred,
         "probability": round(proba, 6),

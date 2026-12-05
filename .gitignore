@@ -1,21 +1,12 @@
 # Python
 venv_mlops/
+.venv/
 __pycache__/
 *.pyc
 
 # Environment variables
 .env
 
-# Data
-data/
-
-# Models
-models/
-
 # Logs
 logs/
 *.log
-
-# Reports
-reports/*
-!reports/metrics.json
